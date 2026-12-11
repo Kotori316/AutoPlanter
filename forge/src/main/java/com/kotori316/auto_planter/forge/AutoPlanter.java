@@ -6,6 +6,8 @@ import com.kotori316.auto_planter.forge.planter.PlanterContainerForge;
 import com.kotori316.auto_planter.forge.planter.PlanterTileForge;
 import com.kotori316.auto_planter.planter.PlanterGui;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.core.registries.ClientRegistries;
+import com.kotori316.auto_planter.planter.PlanterContainer;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.MenuType;
@@ -14,11 +16,11 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SugarCaneBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.registries.RegisterEvent;
 import org.slf4j.Logger;
 
@@ -62,10 +64,18 @@ public final class AutoPlanter {
         public static void containers(RegisterEvent.RegisterHelper<MenuType<?>> helper) {
             helper.register(Identifier.parse(PlanterContainerForge.GUI_ID), Holder.PLANTER_CONTAINER_TYPE);
         }
+    }
 
+    @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD, modid = AutoPlanterCommon.AUTO_PLANTER, value = Dist.CLIENT)
+    public static final class ClientRegistryEvents {
         @SubscribeEvent
-        public static void clientInit(FMLClientSetupEvent event) {
-            MenuScreens.register(Holder.PLANTER_CONTAINER_TYPE, PlanterGui::new);
+        public static void register(RegisterEvent event) {
+            event.register(ClientRegistries.MENU_SCREEN, ClientRegistryEvents::menuScreens);
+        }
+
+        public static void menuScreens(RegisterEvent.RegisterHelper<MenuScreens.ScreenConstructor<?, ?>> helper) {
+            MenuScreens.ScreenConstructor<PlanterContainer<?>, PlanterGui> constructor = PlanterGui::new;
+            helper.register(Identifier.parse(PlanterContainerForge.GUI_ID), constructor);
         }
     }
 

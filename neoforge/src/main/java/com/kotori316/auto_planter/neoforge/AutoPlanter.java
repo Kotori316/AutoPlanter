@@ -4,7 +4,10 @@ import com.kotori316.auto_planter.AutoPlanterCommon;
 import com.kotori316.auto_planter.neoforge.planter.PlanterBlockNeoForge;
 import com.kotori316.auto_planter.neoforge.planter.PlanterContainerNeoForge;
 import com.kotori316.auto_planter.neoforge.planter.PlanterTileNeoForge;
+import com.kotori316.auto_planter.planter.PlanterContainer;
 import com.kotori316.auto_planter.planter.PlanterGui;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.MenuType;
@@ -13,6 +16,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SugarCaneBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -21,7 +25,6 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
@@ -85,9 +88,18 @@ public final class AutoPlanter {
             event.registerBlockEntity(Capabilities.Item.BLOCK, Holder.PLANTER_UPGRADED_TILE_ENTITY_TYPE, PlanterTileNeoForge::getItemHandler);
         }
 
+    }
+
+    @EventBusSubscriber(modid = AutoPlanterCommon.AUTO_PLANTER, value = Dist.CLIENT)
+    public static final class ClientRegistryEvents {
         @SubscribeEvent
-        public static void registerMenu(RegisterMenuScreensEvent event) {
-            event.register(Holder.PLANTER_CONTAINER_TYPE, PlanterGui::new);
+        public static void register(RegisterEvent event) {
+            event.register(ClientRegistries.MENU_SCREEN, ClientRegistryEvents::menuScreens);
+        }
+
+        public static void menuScreens(RegisterEvent.RegisterHelper<MenuScreens.ScreenConstructor<?, ?>> helper) {
+            MenuScreens.ScreenConstructor<PlanterContainer<?>, PlanterGui> constructor = PlanterGui::new;
+            helper.register(Identifier.parse(PlanterContainerNeoForge.GUI_ID), constructor);
         }
     }
 

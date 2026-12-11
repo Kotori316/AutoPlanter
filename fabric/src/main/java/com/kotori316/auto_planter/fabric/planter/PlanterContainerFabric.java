@@ -23,7 +23,7 @@ public final class PlanterContainerFabric extends PlanterContainer<PlanterTileFa
         private final int invSlot;
 
         public TileSlot(Container inventory, int invSlot, int xPosition, int yPosition) {
-            super(inventory, invSlot, xPosition, yPosition);
+            super(inventory, invSlot, xPosition, yPosition, Section.CONTAINER);
             this.invSlot = invSlot;
         }
 

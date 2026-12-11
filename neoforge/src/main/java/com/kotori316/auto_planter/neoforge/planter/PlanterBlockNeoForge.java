@@ -45,7 +45,7 @@ public sealed abstract class PlanterBlockNeoForge extends PlanterBlock {
             boolean notHasSapling = hit.getDirection() != Direction.UP || !PlanterTile.isPlantable(stack, true);
             if (notHasSapling) {
                 if (!worldIn.isClientSide()) {
-                    player.openMenu(planterTile, pos);
+                    player.openMenu(planterTile);
                 }
                 return InteractionResult.SUCCESS;
             }

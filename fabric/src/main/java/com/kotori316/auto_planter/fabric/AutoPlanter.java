@@ -17,11 +17,14 @@ import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityT
 import net.fabricmc.fabric.api.transfer.v1.item.ContainerStorage;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.Block;
@@ -54,7 +57,9 @@ public final class AutoPlanter implements ModInitializer, ClientModInitializer {
     @Override
     @Environment(EnvType.CLIENT)
     public void onInitializeClient() {
-        MenuScreens.register(Holder.PLANTER_CONTAINER_TYPE, PlanterGui::new);
+        MenuScreens.ScreenConstructor<PlanterContainer<?>, PlanterGui> constructor = PlanterGui::new;
+        var key = ResourceKey.create(ClientRegistries.MENU_SCREEN, Identifier.parse(PlanterContainer.GUI_ID));
+        Registry.register(BuiltInClientRegistries.MENU_SCREEN, key, constructor);
     }
 
     public static class Holder implements AutoPlanterCommon.TypeAccessor {
