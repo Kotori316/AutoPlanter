@@ -19,7 +19,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -46,7 +46,7 @@ public abstract class PlanterBlock extends BaseEntityBlock {
         super(BlockBehaviour.Properties.of()
             .mapColor(MapColor.DIRT)
             .strength(0.6f, 100)
-            .sound(SoundType.GRAVEL)
+            .sound(BlockSoundSets.GRAVEL)
             .isValidSpawn((_, _, _, _) -> false)
             .setId(ResourceKey.create(Registries.BLOCK, identifier))
         );

@@ -3,7 +3,7 @@ package com.kotori316.auto_planter.planter;
 import com.kotori316.auto_planter.AutoPlanterCommon;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -20,12 +20,12 @@ public class PlanterGui extends AbstractContainerScreen<PlanterContainer<?>> {
      * Draws the background layer of this container (behind the items).
      */
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
         var texture = switch (getMenu().tile.blockType()) {
             case NORMAL -> LOCATION;
             case UPGRADED -> PLANTER4_GUI_TEXTURES;
         };
-        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, texture, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
     }
 }
